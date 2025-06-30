@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}쿠폰 목록 - Django Template{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>쿠폰 목록</h1>
+    </div>
+    
+    <div class="row">
+        {% for coupon in coupons %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                {% if coupon.image %}
+                <img src="{{ coupon.image.url }}" class="card-img-top" alt="{{ coupon.name }}">
+                {% else %}
+                <div class="card-img-top bg-light text-center py-5">이미지 없음</div>
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ coupon.name }}</h5>
+                    <p class="card-text">{{ coupon.description|truncatechars:100 }}</p>
+                    <p class="card-text text-primary fw-bold">{{ coupon.price }} 원</p>
+                    <p class="card-text">
+                        <small class="text-muted">
+                            {% if coupon.discount_percentage > 0 %}
+                            할인율: {{ coupon.discount_percentage }}%
+                            {% endif %}
+                            {% if coupon.discount_amount > 0 %}
+                            할인액: {{ coupon.discount_amount }} 원
+                            {% endif %}
+                        </small>
+                    </p>
+                    <p class="card-text">
+                        <small class="text-muted">유효기간: {{ coupon.valid_from|date:"Y-m-d" }} ~ {{ coupon.valid_to|date:"Y-m-d" }}</small>
+                    </p>
+                    <a href="{% url 'coupons:coupon_detail' coupon.id %}" class="btn btn-outline-primary">상세 보기</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info">
+                등록된 쿠폰이 없습니다.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

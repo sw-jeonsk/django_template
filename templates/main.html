@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+
+{% block title %}메인 - Django Template{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4">Django Template</h1>
+    
+    <!-- Tab Navigation -->
+    <ul class="nav nav-tabs mb-4" id="mainTab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="products-tab" data-bs-toggle="tab" data-bs-target="#products" type="button" role="tab" aria-controls="products" aria-selected="true">상품</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="foods-tab" data-bs-toggle="tab" data-bs-target="#foods" type="button" role="tab" aria-controls="foods" aria-selected="false">음식</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="coupons-tab" data-bs-toggle="tab" data-bs-target="#coupons" type="button" role="tab" aria-controls="coupons" aria-selected="false">쿠폰</button>
+        </li>
+    </ul>
+    
+    <!-- Tab Content -->
+    <div class="tab-content" id="mainTabContent">
+        <!-- Products Tab -->
+        <div class="tab-pane fade show active" id="products" role="tabpanel" aria-labelledby="products-tab">
+            <div class="row">
+                <div class="col-12 mb-4">
+                    <h2>인기 상품</h2>
+                    <a href="{% url 'products:product_list' %}" class="btn btn-primary float-end">모든 상품 보기</a>
+                </div>
+            </div>
+            
+            <div class="row">
+                {% for product in products %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        {% if product.image %}
+                        <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+                        {% else %}
+                        <div class="card-img-top bg-light text-center py-5">이미지 없음</div>
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ product.name }}</h5>
+                            <p class="card-text">{{ product.description|truncatechars:100 }}</p>
+                            <p class="card-text text-primary fw-bold">{{ product.price }} 원</p>
+                            <a href="{% url 'products:product_detail' product.id %}" class="btn btn-outline-primary">상세 보기</a>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12">
+                    <div class="alert alert-info">
+                        등록된 상품이 없습니다.
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <!-- Foods Tab -->
+        <div class="tab-pane fade" id="foods" role="tabpanel" aria-labelledby="foods-tab">
+            <div class="row">
+                <div class="col-12 mb-4">
+                    <h2>인기 음식</h2>
+                    <a href="{% url 'foods:food_list' %}" class="btn btn-primary float-end">모든 음식 보기</a>
+                </div>
+            </div>
+            
+            <div class="row">
+                {% for food in foods %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        {% if food.image %}
+                        <img src="{{ food.image.url }}" class="card-img-top" alt="{{ food.name }}">
+                        {% else %}
+                        <div class="card-img-top bg-light text-center py-5">이미지 없음</div>
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ food.name }}</h5>
+                            <p class="card-text">{{ food.description|truncatechars:100 }}</p>
+                            <p class="card-text text-primary fw-bold">{{ food.price }} 원</p>
+                            <a href="{% url 'foods:food_detail' food.id %}" class="btn btn-outline-primary">상세 보기</a>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12">
+                    <div class="alert alert-info">
+                        등록된 음식이 없습니다.
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <!-- Coupons Tab -->
+        <div class="tab-pane fade" id="coupons" role="tabpanel" aria-labelledby="coupons-tab">
+            <div class="row">
+                <div class="col-12 mb-4">
+                    <h2>인기 쿠폰</h2>
+                    <a href="{% url 'coupons:coupon_list' %}" class="btn btn-primary float-end">모든 쿠폰 보기</a>
+                </div>
+            </div>
+            
+            <div class="row">
+                {% for coupon in coupons %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        {% if coupon.image %}
+                        <img src="{{ coupon.image.url }}" class="card-img-top" alt="{{ coupon.name }}">
+                        {% else %}
+                        <div class="card-img-top bg-light text-center py-5">이미지 없음</div>
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ coupon.name }}</h5>
+                            <p class="card-text">{{ coupon.description|truncatechars:100 }}</p>
+                            <p class="card-text text-primary fw-bold">{{ coupon.price }} 원</p>
+                            <a href="{% url 'coupons:coupon_detail' coupon.id %}" class="btn btn-outline-primary">상세 보기</a>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12">
+                    <div class="alert alert-info">
+                        등록된 쿠폰이 없습니다.
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

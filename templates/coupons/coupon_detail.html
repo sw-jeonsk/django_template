@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ coupon.name }} - Django Template{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'coupons:coupon_list' %}">쿠폰 목록</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ coupon.name }}</li>
+        </ol>
+    </nav>
+    
+    <div class="row">
+        <div class="col-md-6">
+            {% if coupon.image %}
+            <img src="{{ coupon.image.url }}" class="img-fluid rounded" alt="{{ coupon.name }}">
+            {% else %}
+            <div class="bg-light text-center py-5 rounded">이미지 없음</div>
+            {% endif %}
+        </div>
+        <div class="col-md-6">
+            <h1 class="mb-3">{{ coupon.name }}</h1>
+            <p class="lead">{{ coupon.description }}</p>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">쿠폰 정보</h5>
+                    <p class="card-text">
+                        <strong>가격:</strong> {{ coupon.price }} 원
+                    </p>
+                    <p class="card-text">
+                        <strong>쿠폰 코드:</strong> {{ coupon.code }}
+                    </p>
+                    {% if coupon.discount_percentage > 0 %}
+                    <p class="card-text">
+                        <strong>할인율:</strong> {{ coupon.discount_percentage }}%
+                    </p>
+                    {% endif %}
+                    {% if coupon.discount_amount > 0 %}
+                    <p class="card-text">
+                        <strong>할인액:</strong> {{ coupon.discount_amount }} 원
+                    </p>
+                    {% endif %}
+                    <p class="card-text">
+                        <strong>유효기간:</strong> {{ coupon.valid_from|date:"Y-m-d" }} ~ {{ coupon.valid_to|date:"Y-m-d" }}
+                    </p>
+                    <p class="card-text">
+                        <strong>상태:</strong> 
+                        {% if coupon.is_valid %}
+                        <span class="badge bg-success">유효함</span>
+                        {% else %}
+                        <span class="badge bg-danger">만료됨</span>
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+            
+            <div class="d-grid gap-2">
+                <a href="{% url 'coupons:apply_coupon' %}" class="btn btn-primary">쿠폰 적용하기</a>
+                <a href="{% url 'coupons:coupon_list' %}" class="btn btn-outline-secondary">쿠폰 목록으로 돌아가기</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
