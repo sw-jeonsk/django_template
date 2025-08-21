@@ -8,3 +8,5 @@ urlpatterns = [
     path('<int:product_id>/', views.product_detail, name='product_detail'),
     path('categories/', views.category_list, name='category_list'),
 ]
+
+# zzzz
